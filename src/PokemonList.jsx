@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Pokemon from "./Pokemon";
 
 function PokemonList() {
   const [pokemons, setPokemons] = useState([]);
@@ -13,7 +14,7 @@ function PokemonList() {
   //Paema pokemonus is serverio
   const getData = async () => {
     try {
-      const response = await fetch("http://localhost:3000/pokemon");
+      const response = await fetch("http://localhost:3001/pokemon");
       if (!response.ok) throw new Error(`Error! Status: ${response.status}`);
       const results = await response.json();
       setPokemons(results);
@@ -25,7 +26,7 @@ function PokemonList() {
   useEffect(() => {
     getData();
   }, []);
-//Prideda naujos pokemonius i serveri
+  //Prideda naujos pokemonius i serveri
   const handleSubmit = async () => {
     if (!newName || !newHp || !newFrontImg) {
       setError("Name, HP anf Front Image are required");
@@ -40,7 +41,7 @@ function PokemonList() {
     };
 
     try {
-      const resposne = await fetch("http://localhost:3000/pokemon", {
+      const resposne = await fetch("http://localhost:3001/pokemon", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newPokemon),
@@ -56,7 +57,7 @@ function PokemonList() {
       setError("Nepavyko prideti pokemono");
     }
   };
-//Rodo tik tuos pokemonius kurie atitinka search text
+  //Rodo tik tuos pokemonius kurie atitinka search text
   const filteredPokemons = pokemons.filter((pokemon) =>
     pokemon.name.toLowerCase().includes(search.toLowerCase())
   );
@@ -179,29 +180,9 @@ function PokemonList() {
           marginInline: "200px",
         }}
       >
-    {/* Atvaizduoja visus pokemonius su galimibe juos searchinti */}
+        {/* Atvaizduoja visus pokemonius su galimibe juos searchinti */}
         {filteredPokemons.map((pokemon) => (
-          <div
-            key={pokemon.id}
-            style={{
-              border: "2px solid gray",
-              borderRadius: "10px",
-              width: "180px",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              alignItems: "center",
-              margin: "20px",
-            }}
-          >
-            <img
-              src={pokemon.img}
-              alt={pokemon.name}
-              style={{ paddingTop: "10px" }}
-            />
-            <p style={{ textAlign: "center" }}>{pokemon.name}</p>
-            <p style={{ marginTop: "0" }}>❤️ {pokemon.hp} hp</p>
-          </div>
+          <Pokemon pokemon={pokemon} key={pokemon.id} getData={getData} />
         ))}
       </div>
     </>
