@@ -14,7 +14,7 @@ function PokemonList() {
   //Paema pokemonus is serverio
   const getData = async () => {
     try {
-      const response = await fetch("http://localhost:3001/pokemon");
+      const response = await fetch("http://localhost:3000/pokemon");
       if (!response.ok) throw new Error(`Error! Status: ${response.status}`);
       const results = await response.json();
       setPokemons(results);
@@ -41,7 +41,7 @@ function PokemonList() {
     };
 
     try {
-      const resposne = await fetch("http://localhost:3001/pokemon", {
+      const resposne = await fetch("http://localhost:3000/pokemon", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newPokemon),

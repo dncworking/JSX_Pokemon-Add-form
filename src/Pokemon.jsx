@@ -3,7 +3,7 @@ function Pokemon({ pokemon, getData }) {
   const updateData = async (id) => {
     try {
       //1. get pokemon by id
-      const response = await fetch("http://localhost:3001/pokemon/" + id);
+      const response = await fetch("http://localhost:3000/pokemon/" + id);
       if (!response.ok) {
         throw new Error("Get one pokemon ws not successfull");
       }
@@ -17,7 +17,7 @@ function Pokemon({ pokemon, getData }) {
       };
 
       const response2 = await fetch(
-        "http://localhost:3001/pokemon/" + id,
+        "http://localhost:3000/pokemon/" + id,
         requestOptions,
       );
       if (!response2.ok) {
@@ -35,7 +35,7 @@ function Pokemon({ pokemon, getData }) {
         method: "DELETE",
       };
       const response = await fetch(
-        "http://localhost:3001/pokemon/" + id,
+        "http://localhost:3000/pokemon/" + id,
         requestOptions,
       );
       if (response.ok) {
